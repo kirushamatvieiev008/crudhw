@@ -26,9 +26,9 @@ submitNewStudentForm.addEventListener('submit', event => {
     let toInsert = [];
     let inpValues = [];
     inps.forEach(el => {
-        el.value = '';
-        console.log(el);
+        console.log(el.value);
         inpValues.push(el.value)
+        // el.value = '';
 
         // toInsertArr.push({
         //     id: getStudents.length + 1,
@@ -50,9 +50,18 @@ submitNewStudentForm.addEventListener('submit', event => {
         course: inpValues[2],
         skills: inpValues[3],
         email: inpValues[4],
+        isEnrolled: inpValues[5] === 'on'
+
     })
 
-    renderedData.insertAdjacentHTML('beforeend', ``)
+    renderedData.insertAdjacentHTML('beforeend', `<tr>
+                        <th>${toInsert[0].name}</th>
+                        <th>${toInsert[0].age}</th>
+                        <th>${toInsert[0].course}</th>
+                        <th>${toInsert[0].skills}</th>
+                        <th>${toInsert[0].email}</th>
+                        <th>${toInsert[0].isEnrolled ? 'enrolled' : 'not enrolled'}</th>
+                    </tr>`)
 
 
 
